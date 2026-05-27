@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korea Recycling Guide — 분리배출 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2ea86a;
+    --amber: #b56b0e;
+    --amber-light: #fdf3e3;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --blue: #1a5fa8;
+    --blue-light: #e8f0fb;
+    --purple: #5e35b1;
+    --purple-light: #ede7f6;
+    --teal: #00796b;
+    --teal-light: #e0f2f1;
+    --coral: #c0392b;
+    --coral-light: #fdecea;
+    --gray: #4a4a4a;
+    --gray-light: #f5f5f3;
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: #e4e4e0;
+    --text: #1a1a18;
+    --text-secondary: #6b6b67;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--green);
+    color: white;
+    padding: 64px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.025) 40px,
+      rgba(255,255,255,0.025) 80px
+    );
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 span {
+    font-family: 'Nanum Gothic', sans-serif;
+    font-weight: 800;
+    display: block;
+    font-size: 0.6em;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    opacity: 0.82;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    opacity: 0.72;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .controls-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px 10px 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--green-mid); }
+  .search-input::placeholder { color: var(--text-secondary); }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--green-mid); color: var(--green); }
+  .filter-btn.active { background: var(--green); border-color: var(--green); color: white; }
+
+  /* RESULT COUNT */
+  .result-count {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* GRID */
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 32px 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.18s, box-shadow 0.18s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-emoji {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .card-titles { flex: 1; min-width: 0; }
+  .card-title-en {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-title-kr {
+    font-family: 'Nanum Gothic', sans-serif;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+  .card-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-body { padding: 14px 18px 16px; flex: 1; }
+  .disposal-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .disposal-value {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .card-tip {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    border-left: 3px solid;
+    position: relative;
+  }
+  .card-tip::before {
+    content: '💡';
+    font-size: 12px;
+    margin-right: 5px;
+  }
+
+  /* CATEGORY COLORS */
+  .cat-paper    { background: var(--blue-light); }
+  .cat-plastic  { background: var(--purple-light); }
+  .cat-vinyl    { background: var(--amber-light); }
+  .cat-can      { background: #e8f5e9; }
+  .cat-glass    { background: #e3f2fd; }
+  .cat-styro    { background: #fff8e1; }
+  .cat-food     { background: var(--green-light); }
+  .cat-special  { background: var(--red-light); }
+  .cat-large    { background: #f3e5f5; }
+  .cat-other    { background: var(--gray-light); }
+
+  .badge-paper   { background: var(--blue-light); color: var(--blue); }
+  .badge-plastic { background: var(--purple-light); color: var(--purple); }
+  .badge-vinyl   { background: var(--amber-light); color: var(--amber); }
+  .badge-can     { background: #e8f5e9; color: #2e7d32; }
+  .badge-glass   { background: #e3f2fd; color: #1565c0; }
+  .badge-styro   { background: #fff8e1; color: #f57f17; }
+  .badge-food    { background: var(--green-light); color: var(--green); }
+  .badge-special { background: var(--red-light); color: var(--red); }
+  .badge-large   { background: #f3e5f5; color: var(--purple); }
+  .badge-other   { background: var(--gray-light); color: var(--gray); }
+
+  .tip-paper    { border-color: var(--blue); }
+  .tip-plastic  { border-color: var(--purple); }
+  .tip-vinyl    { border-color: var(--amber); }
+  .tip-can      { border-color: #2e7d32; }
+  .tip-glass    { border-color: #1565c0; }
+  .tip-styro    { border-color: #f57f17; }
+  .tip-food     { border-color: var(--green); }
+  .tip-special  { border-color: var(--red); }
+  .tip-large    { border-color: var(--purple); }
+  .tip-other    { border-color: var(--gray); }
+
+  .disp-general { color: var(--red); }
+  .disp-recycle { color: var(--green); }
+  .disp-special { color: var(--blue); }
+  .disp-food    { color: #e65100; }
+  .disp-large   { color: var(--purple); }
+
+  /* NO RESULTS */
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 64px 32px;
+    color: var(--text-secondary);
+  }
+  .no-results-icon { font-size: 48px; margin-bottom: 16px; }
+  .no-results h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+
+  /* LEGEND */
+  .legend {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+  }
+  .legend-inner { max-width: 900px; margin: 0 auto; }
+  .legend h2 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .legend-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 36px; }
+    .controls { padding: 16px 20px; }
+    .grid { padding: 16px 20px 48px; grid-template-columns: 1fr; }
+    .result-count { padding: 12px 20px 0; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-label">🇰🇷 Korea Waste Guide</div>
+  <h1>
+    Don't Get Confused
+    <span>분리배출 완벽 가이드</span>
+  </h1>
+  <p>50 commonly misunderstood items in Korea's recycling system — with clear answers and tips.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">50</div>
+      <div class="hero-stat-label">Items Covered</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10</div>
+      <div class="hero-stat-label">Categories</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">KR/EN</div>
+      <div class="hero-stat-label">Bilingual</div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="searchInput" placeholder="Search items... (e.g. pizza box, battery)">
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="paper">📄 Paper</button>
+      <button class="filter-btn" data-cat="plastic">🧴 Plastic</button>
+      <button class="filter-btn" data-cat="vinyl">🛍️ Vinyl</button>
+      <button class="filter-btn" data-cat="can">🥫 Can/Metal</button>
+      <button class="filter-btn" data-cat="glass">🪟 Glass</button>
+      <button class="filter-btn" data-cat="styro">📦 Styrofoam</button>
+      <button class="filter-btn" data-cat="food">🥕 Food Waste</button>
+      <button class="filter-btn" data-cat="special">⚡ Special</button>
+      <button class="filter-btn" data-cat="large">🛋️ Large Items</button>
+      <button class="filter-btn" data-cat="other">🗑️ Other</button>
+    </div>
+  </div>
+</div>
+
+<div class="result-count" id="resultCount">Showing all 50 items</div>
+
+<!-- CARD GRID -->
+<main class="grid" id="grid"></main>
+
+<!-- LEGEND -->
+<footer class="legend">
+  <div class="legend-inner">
+    <h2>Disposal Method Color Guide</h2>
+    <div class="legend-grid">
+      <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div> General Trash (일반쓰레기)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a7a4a"></div> Recyclable (재활용)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a5fa8"></div> Special Collection (특수수거)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e65100"></div> Food Waste (음식물쓰레기)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5e35b1"></div> Large Waste (대형폐기물)</div>
+    </div>
+    <p style="margin-top:16px; font-size:13px; color:#6b6b67;">Rules may vary by district (구). Always check with your local municipality (주민센터).</p>
+  </div>
+</footer>
+
+<script>
+const items = [
+  /* ── PAPER 종이류 ── */
+  {
+    id: 1, cat: 'paper',
+    emoji: '🍕', en: 'Greasy Pizza Box', kr: '기름진 피자 상자',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Even though it\'s cardboard, grease and food residue contaminate recycling. Tear off any clean parts and recycle those separately.'
+  },
+  {
+    id: 2, cat: 'paper',
+    emoji: '🧾', en: 'Thermal Receipt Paper', kr: '열감지 영수증',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Receipts from stores and ATMs are coated with BPA chemicals — they cannot be recycled. Toss them in regular trash.'
+  },
+  {
+    id: 3, cat: 'paper',
+    emoji: '💧', en: 'Wet / Dirty Paper', kr: '젖은 종이',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Wet paper loses its fibers and cannot be recycled. Dry it if possible or discard it as general waste.'
+  },
+  {
+    id: 4, cat: 'paper',
+    emoji: '🥛', en: 'Milk Carton / Juice Box', kr: '우유팩 / 종이팩',
+    disposal: '♻️ Paper Carton Bin (별도)', dispClass: 'disp-recycle',
+    tip: 'Rinse, unfold flat, and dry before placing in the dedicated "종이팩" bin — NOT the regular paper bin. Many apartments have a separate collection bag.'
+  },
+  {
+    id: 5, cat: 'paper',
+    emoji: '☕', en: 'Paper Coffee Cup', kr: '코팅 종이컵',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'The plastic/wax lining makes standard paper cups non-recyclable. Remove the sleeve (recyclable) and discard the cup itself.'
+  },
+  {
+    id: 6, cat: 'paper',
+    emoji: '📦', en: 'Delivery Cardboard Box', kr: '택배 박스',
+    disposal: '♻️ Paper Recycling', dispClass: 'disp-recycle',
+    tip: 'Remove ALL tape (plastic tape is NOT recyclable) and any foam inserts before flattening and placing in the paper bin.'
+  },
+
+  /* ── PLASTIC 플라스틱 ── */
+  {
+    id: 7, cat: 'plastic',
+    emoji: '🏷️', en: 'PET Bottle with Label', kr: '라벨 붙은 페트병',
+    disposal: '♻️ Recycle (label off)', dispClass: 'disp-recycle',
+    tip: 'Remove the label and cap separately. Clear PET bottles go in the "투명 페트병" bin (separate from other plastics since 2020).'
+  },
+  {
+    id: 8, cat: 'plastic',
+    emoji: '🫙', en: 'Clear PET Bottle', kr: '투명 페트병',
+    disposal: '♻️ Clear PET Only Bin', dispClass: 'disp-recycle',
+    tip: 'Since December 2020, clear PET bottles (water, soda) must go in a SEPARATE bin — not mixed with colored plastics. Crush and cap off.'
+  },
+  {
+    id: 9, cat: 'plastic',
+    emoji: '🟤', en: 'Colored/Dark PET Bottle', kr: '유색 페트병',
+    disposal: '♻️ Plastic Recycling', dispClass: 'disp-recycle',
+    tip: 'Brown beer bottles (plastic), dark juice bottles — these go in the regular plastic bin, NOT the clear PET bin.'
+  },
+  {
+    id: 10, cat: 'plastic',
+    emoji: '🧴', en: 'Shampoo Bottle with Pump', kr: '펌프가 달린 샴푸 용기',
+    disposal: '♻️ Recycle (disassembled)', dispClass: 'disp-recycle',
+    tip: 'Separate the pump (metal spring inside = scrap metal bin), the plastic bottle, and the cap. Rinse each piece. Recycle by material.'
+  },
+  {
+    id: 11, cat: 'plastic',
+    emoji: '💄', en: 'Cosmetic Container', kr: '화장품 용기',
+    disposal: '♻️ By Material', dispClass: 'disp-recycle',
+    tip: 'Check the label for the recycle symbol. Mixed-material containers (e.g., glass + metal pump) must be disassembled. Many brands offer in-store cosmetic recycling programs.'
+  },
+  {
+    id: 12, cat: 'plastic',
+    emoji: '☕', en: 'Coffee Capsule (Nespresso etc.)', kr: '커피 캡슐',
+    disposal: '🗑️ General Trash (or brand program)', dispClass: 'disp-general',
+    tip: 'Most capsules are mixed material (aluminum + plastic) and cannot be separated at home. Use brand take-back programs or discard as general trash.'
+  },
+
+  /* ── VINYL 비닐류 ── */
+  {
+    id: 13, cat: 'vinyl',
+    emoji: '🛍️', en: 'Plastic Shopping Bag', kr: '비닐봉지',
+    disposal: '♻️ Vinyl Bin (비닐류)', dispClass: 'disp-recycle',
+    tip: 'Even used plastic bags can be recycled in Korea — just make sure they are empty and not heavily soiled. Look for the separate vinyl collection bag.'
+  },
+  {
+    id: 14, cat: 'vinyl',
+    emoji: '🍿', en: 'Chip / Snack Bag', kr: '과자 봉지',
+    disposal: '♻️ Vinyl Bin (비닐류)', dispClass: 'disp-recycle',
+    tip: 'Rinse or wipe out crumbs and place in the vinyl recycling bin. Most multilayer snack bags are still sorted as vinyl here.'
+  },
+  {
+    id: 15, cat: 'vinyl',
+    emoji: '🫧', en: 'Bubble Wrap (뽁뽁이)', kr: '에어캡 / 뽁뽁이',
+    disposal: '♻️ Vinyl Bin (비닐류)', dispClass: 'disp-recycle',
+    tip: 'Bubble wrap is recyclable as vinyl. Fold it down to save space before placing in the vinyl bin.'
+  },
+  {
+    id: 16, cat: 'vinyl',
+    emoji: '🍜', en: 'Ramen / Noodle Bag', kr: '라면 봉지',
+    disposal: '♻️ Vinyl Bin (비닐류)', dispClass: 'disp-recycle',
+    tip: 'Shake out any crumbs and recycle in the vinyl bin. The foil-looking inner layer? Still recyclable as vinyl in Korea.'
+  },
+  {
+    id: 17, cat: 'vinyl',
+    emoji: '🧊', en: 'Ice Pack (water type)', kr: '물 아이스팩',
+    disposal: '♻️ Vinyl after draining', dispClass: 'disp-recycle',
+    tip: 'Cut open and drain the liquid (water) into the sink. The vinyl bag goes in the vinyl recycling bin. Do NOT pour gel-type packs down the drain.'
+  },
+
+  /* ── CAN / METAL 캔·금속류 ── */
+  {
+    id: 18, cat: 'can',
+    emoji: '🫙', en: 'Aluminum Foil (clean)', kr: '알루미늄 호일 (깨끗한 것)',
+    disposal: '♻️ Can / Metal Bin', dispClass: 'disp-recycle',
+    tip: 'Only clean foil is recyclable. Foil with food residue goes in general trash. Crumple clean pieces into a ball before placing in the can bin.'
+  },
+  {
+    id: 19, cat: 'can',
+    emoji: '🍳', en: 'Pots, Pans & Cookware', kr: '냄비 / 프라이팬',
+    disposal: '♻️ Scrap Metal (고철)', dispClass: 'disp-recycle',
+    tip: 'Small cookware goes in the scrap metal (고철) bin. Teflon-coated pans — remove handles if possible. Large pieces may count as large waste.'
+  },
+  {
+    id: 20, cat: 'can',
+    emoji: '🥫', en: 'Can Lid', kr: '캔 뚜껑',
+    disposal: '♻️ Can Bin', dispClass: 'disp-recycle',
+    tip: 'Place the lid back inside the can and press it down for safety. Both the can and lid go in the same bin.'
+  },
+  {
+    id: 21, cat: 'can',
+    emoji: '🫧', en: 'Aerosol / Spray Can (empty)', kr: '빈 스프레이 캔',
+    disposal: '♻️ Can Bin (pierced)', dispClass: 'disp-recycle',
+    tip: 'Use all the contents first or fully discharge outdoors. In some areas, pierce a small hole before recycling to prevent pressure buildup. Never pierce near fire.'
+  },
+
+  /* ── GLASS 유리류 ── */
+  {
+    id: 22, cat: 'glass',
+    emoji: '💔', en: 'Broken Glass', kr: '깨진 유리',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Broken glass is a safety hazard and cannot be processed in glass recycling machines. Wrap carefully in thick newspaper or a box before placing in the general trash bag.'
+  },
+  {
+    id: 23, cat: 'glass',
+    emoji: '🪞', en: 'Mirror', kr: '거울',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Mirrors have a metal coating (silver or aluminum) that prevents them from being recycled as glass. Discard as general trash or large waste depending on size.'
+  },
+  {
+    id: 24, cat: 'glass',
+    emoji: '🍵', en: 'Ceramics / Pottery / Bowl', kr: '도자기 / 그릇',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Ceramics melt at a different temperature than glass and cannot be mixed. They are NOT recyclable — discard in general trash or large waste sticker.'
+  },
+  {
+    id: 25, cat: 'glass',
+    emoji: '🍾', en: 'Glass Bottle', kr: '유리병',
+    disposal: '♻️ Glass Bin', dispClass: 'disp-recycle',
+    tip: 'Rinse the bottle and remove the cap/lid. For soju and beer bottles, some supermarkets and convenience stores offer bottle deposit refunds (공병 보증금).'
+  },
+
+  /* ── STYROFOAM 스티로폼 ── */
+  {
+    id: 26, cat: 'styro',
+    emoji: '🍜', en: 'Cup Ramen Container (clean)', kr: '컵라면 용기 (세척 후)',
+    disposal: '♻️ Styrofoam Bin (clean only)', dispClass: 'disp-recycle',
+    tip: 'Rinse out all food residue. Styrofoam must be completely clean — even light staining sends it to general trash. Separate the lid (plastic) and sticker (vinyl).'
+  },
+  {
+    id: 27, cat: 'styro',
+    emoji: '📦', en: 'Styrofoam Box / Packaging', kr: '스티로폼 박스',
+    disposal: '♻️ Styrofoam Bin', dispClass: 'disp-recycle',
+    tip: 'Remove all tape, labels, and stickers. White/clean styrofoam is recyclable. Break into smaller pieces to save space.'
+  },
+  {
+    id: 28, cat: 'styro',
+    emoji: '🟡', en: 'Colored Styrofoam', kr: '색깔 있는 스티로폼',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Pink, blue, or colored styrofoam (often used in construction) contains different chemicals and cannot be recycled with regular styrofoam.'
+  },
+
+  /* ── FOOD WASTE 음식물쓰레기 vs. 일반 ── */
+  {
+    id: 29, cat: 'food',
+    emoji: '🍗', en: 'Chicken / Fish Bones', kr: '뼈 (닭뼈 · 생선뼈)',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Hard bones — chicken, pork, beef, and fish — go in GENERAL trash, NOT food waste. They damage processing equipment and take too long to decompose.'
+  },
+  {
+    id: 30, cat: 'food',
+    emoji: '🦪', en: 'Shellfish Shells (clam, oyster)', kr: '조개껍데기',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Shells from clams, oysters, mussels, and crabs are too hard and salty for food waste composting. Always discard as general trash.'
+  },
+  {
+    id: 31, cat: 'food',
+    emoji: '🥚', en: 'Eggshells', kr: '계란껍데기',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Surprising but true — eggshells are too hard and do not compost properly in Korea\'s food waste system. They belong in general trash.'
+  },
+  {
+    id: 32, cat: 'food',
+    emoji: '🧅', en: 'Onion Skin / Garlic Peel', kr: '양파 껍질 / 마늘 껍질',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Dried outer peels of onions, garlic, leeks, and corn husks are too fibrous and dry — they go in general trash, not food waste bins.'
+  },
+  {
+    id: 33, cat: 'food',
+    emoji: '🌶️', en: 'Chili Seeds / Stalks', kr: '고추씨 / 고추대',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Dried chili components — seeds, stalks, and powder residue — are not accepted as food waste because they have low moisture content and can damage machinery.'
+  },
+  {
+    id: 34, cat: 'food',
+    emoji: '🍑', en: 'Fruit Pits & Seeds', kr: '과일씨 / 핵과류 씨',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Hard pits from peaches, plums, mangoes, and avocados go in general trash. Soft seeds (watermelon, grape) can go in food waste.'
+  },
+  {
+    id: 35, cat: 'food',
+    emoji: '☕', en: 'Coffee Grounds', kr: '커피 찌꺼기',
+    disposal: '🟠 Food Waste Bin', dispClass: 'disp-food',
+    tip: 'Coffee grounds are accepted as food waste! They are moist organic matter. But tea bags with plastic mesh go in general trash — tear open and put only the leaves in food waste.'
+  },
+  {
+    id: 36, cat: 'food',
+    emoji: '🍵', en: 'Tea Bag', kr: '티백',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Most tea bags have a plastic mesh or nylon material that cannot be composted. Tear open the bag, put the tea leaves in food waste, and discard the bag in general trash.'
+  },
+
+  /* ── SPECIAL COLLECTION 특수수거 ── */
+  {
+    id: 37, cat: 'special',
+    emoji: '💡', en: 'Fluorescent Light Bulb', kr: '형광등',
+    disposal: '🔵 Special Collection', dispClass: 'disp-special',
+    tip: 'Contains mercury — NEVER in general or recycling trash. Look for the green "형광등 수거함" box near your apartment lobby or community center. LED bulbs go in general trash.'
+  },
+  {
+    id: 38, cat: 'special',
+    emoji: '🔋', en: 'Batteries', kr: '건전지',
+    disposal: '🔵 Battery Collection Box', dispClass: 'disp-special',
+    tip: 'Dispose in the designated red battery box (건전지 수거함) found in apartments, convenience stores, and public buildings. This applies to AA, AAA, button cells, etc.'
+  },
+  {
+    id: 39, cat: 'special',
+    emoji: '💊', en: 'Medicine / Pills', kr: '약 / 의약품',
+    disposal: '🔵 Pharmacy Drop Box', dispClass: 'disp-special',
+    tip: 'Never flush medicine or throw in regular trash — it contaminates the water supply. Take expired/unused medicine to any pharmacy (약국) for their free collection box.'
+  },
+  {
+    id: 40, cat: 'special',
+    emoji: '🧊', en: 'Gel Ice Pack', kr: '젤 아이스팩',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'The gel inside (superabsorbent polymer) is not water and must NOT be poured down drains. Dispose the entire sealed pack as general waste — or check for local gel collection programs.'
+  },
+  {
+    id: 41, cat: 'special',
+    emoji: '🤲', en: 'Hand Warmer (핫팩)', kr: '핫팩',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Used hand warmers contain iron powder and salt — they are non-recyclable. Place in regular general waste bag once fully cooled.'
+  },
+  {
+    id: 42, cat: 'special',
+    emoji: '😷', en: 'Disposable Face Mask', kr: '일회용 마스크',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Surgical and KF-94 masks are multi-layer mixed materials and cannot be recycled. Always bag them before disposal to contain potential pathogens.'
+  },
+  {
+    id: 43, cat: 'special',
+    emoji: '🪫', en: 'Lithium Battery (phone/laptop)', kr: '리튬 배터리',
+    disposal: '🔵 Electronics Center', dispClass: 'disp-special',
+    tip: 'Lithium batteries are a fire hazard — never in general trash or recycling. Take to an electronics store (전자제품 매장) or a 주민센터 for proper disposal.'
+  },
+
+  /* ── LARGE WASTE 대형폐기물 ── */
+  {
+    id: 44, cat: 'large',
+    emoji: '🛋️', en: 'Furniture (sofa, table, etc.)', kr: '가구',
+    disposal: '🟣 Large Waste Sticker', dispClass: 'disp-large',
+    tip: 'Purchase a large waste sticker (대형폐기물 스티커) from your local 주민센터 or online. Attach it to the item and place it outside on the designated day. Fee varies by size.'
+  },
+  {
+    id: 45, cat: 'large',
+    emoji: '🛏️', en: 'Mattress', kr: '매트리스',
+    disposal: '🟣 Large Waste Sticker', dispClass: 'disp-large',
+    tip: 'One of the most expensive large waste items. Reserve and pay online at your district\'s website before disposal. Some districts offer free collection once a year.'
+  },
+  {
+    id: 46, cat: 'large',
+    emoji: '🚲', en: 'Bicycle', kr: '자전거',
+    disposal: '🟣 Large Waste / Donation', dispClass: 'disp-large',
+    tip: 'Working bikes can be donated at community centers or bike donation NGOs. Broken bikes require a large waste sticker. Electric bikes need battery removed first.'
+  },
+  {
+    id: 47, cat: 'large',
+    emoji: '☂️', en: 'Umbrella', kr: '우산',
+    disposal: '🗑️ General Trash (small) / Scrap Metal', dispClass: 'disp-general',
+    tip: 'Small umbrellas can go in general trash. For large ones, separate the metal frame (scrap metal bin) from the fabric (general trash). Some stations have broken umbrella bins.'
+  },
+
+  /* ── OTHER 기타 ── */
+  {
+    id: 48, cat: 'other',
+    emoji: '👶', en: 'Disposable Diaper', kr: '기저귀',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Diapers are mixed-material (plastic, fabric, absorbent gel) and cannot be recycled. Place in a sealed bag before putting in the general trash bag (종량제 봉투).'
+  },
+  {
+    id: 49, cat: 'other',
+    emoji: '🪥', en: 'Toothbrush', kr: '칫솔',
+    disposal: '🗑️ General Trash', dispClass: 'disp-general',
+    tip: 'Most toothbrushes are multi-material (nylon bristles + plastic handle) and not recyclable through standard bins. Some brands offer recycling programs. Otherwise, general trash.'
+  },
+  {
+    id: 50, cat: 'other',
+    emoji: '👕', en: 'Worn Clothes / Shoes', kr: '헌 옷 / 신발',
+    disposal: '♻️ Clothing Donation Box', dispClass: 'disp-recycle',
+    tip: 'Even unwearable clothes go in the clothing collection bin (의류 수거함) — not general trash. Look for the colorful bins near apartment entrances. They are recycled into industrial materials.'
+  },
+];
+
+const catLabels = {
+  paper: '📄 Paper',
+  plastic: '🧴 Plastic',
+  vinyl: '🛍️ Vinyl',
+  can: '🥫 Can/Metal',
+  glass: '🪟 Glass',
+  styro: '📦 Styrofoam',
+  food: '🥕 Food Waste',
+  special: '⚡ Special',
+  large: '🛋️ Large Items',
+  other: '🗑️ Other',
+};
+
+let currentCat = 'all';
+let currentSearch = '';
+
+function render() {
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('resultCount');
+  const q = currentSearch.toLowerCase();
+  const filtered = items.filter(item => {
+    const matchCat = currentCat === 'all' || item.cat === currentCat;
+    const matchSearch = !q || item.en.toLowerCase().includes(q) || item.kr.includes(q) || item.disposal.toLowerCase().includes(q) || item.tip.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  countEl.textContent = filtered.length === items.length
+    ? `Showing all ${items.length} items`
+    : `Showing ${filtered.length} of ${items.length} items`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><h3>No items found</h3><p>Try a different search term or category.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <article class="card" data-id="${item.id}">
+      <div class="card-top">
+        <div class="card-emoji cat-${item.cat}">${item.emoji}</div>
+        <div class="card-titles">
+          <div class="card-title-en">${item.en}</div>
+          <div class="card-title-kr">${item.kr}</div>
+        </div>
+        <span class="card-badge badge-${item.cat}">${catLabels[item.cat]}</span>
+      </div>
+      <div class="card-body">
+        <div class="disposal-label">Where does it go?</div>
+        <div class="disposal-value ${item.dispClass}">${item.disposal}</div>
+        <div class="card-tip tip-${item.cat}">${item.tip}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  render();
+});
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
